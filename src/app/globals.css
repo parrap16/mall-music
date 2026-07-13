@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Apple Color Emoji';
+  src: url('https://cdn.jsdelivr.net/gh/samuelngs/apple-emoji-css@master/dist/fonts/apple-color-emoji.woff2') format('woff2');
+  font-display: swap;
+}
+
+.ios-emoji {
+  font-family: 'Apple Color Emoji', -apple-system, sans-serif !important;
+}
+
+:root {
+  --background: #F9F9F9; /* Broken White */
+  --foreground: #111111; /* Pure Black */
+  --brand-yellow: #FFE600; /* Vibrant Yellow */
+}
+
+@theme {
+  --color-brand-yellow: var(--brand-yellow);
+  --color-broken-white: var(--background);
+  --color-pure-black: var(--foreground);
+}
+
+/* Custom Neo-Brutalist Utilities */
+.neo-border {
+  border: 2px solid #111111;
+}
+
+.neo-border-thick {
+  border: 4px solid #111111;
+}
+
+.neo-shadow-sm {
+  box-shadow: 2px 2px 0px 0px #111111;
+}
+
+.neo-shadow {
+  box-shadow: 4px 4px 0px 0px #111111;
+}
+
+.neo-shadow-lg {
+  box-shadow: 8px 8px 0px 0px #111111;
+}
+
+/* Hover transitions */
+.neo-button-hover {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.neo-button-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #111111;
+}
+
+.neo-button-hover:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #111111;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  letter-spacing: -0.025em; /* tight tracking */
+}
+
+/* Hide default YouTube player branding inside the iframe */
+.yt-player-container iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+
+
+
+/* Horizontal marquee animation */
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+/* Outro Content Fade In utility */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
